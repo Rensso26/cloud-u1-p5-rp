@@ -59,17 +59,35 @@ resource "aws_vpc_security_group_ingress_rule" "ingress_efs" {
   referenced_security_group_id = aws_security_group.mi-sg-terraform-efs-instancias-14.id
 }
 
+
 #Salida
 ##No se requiere Reglas de salida
 
-# resource "aws_instance" "mi_instancia_efs" {
-#   ami                    = var.ami_id
-#   instance_type          = var.tipo_instancioa #tipo de instancia
-#   key_name               = var.nombre_llave
-#   count                  = var.cantidad_instancias
-#   vpc_security_group_ids = [aws_security_group.mi-sg-terraform-efs-instancias-14.id]
-#   tags = {
-#     Name = "Mi Instancia EFS - ${count.index + 1}"
-#   }
+ resource "aws_instance" "mi_instancia_efs" {
+   ami                    = var.ami_id
+   instance_type          = var.tipo_instancioa #tipo de instancia
+   key_name               = var.nombre_llave
+   count                  = var.cantidad_instancias
+   vpc_security_group_ids = [aws_security_group.mi-sg-terraform-efs-instancias-14.id]
+   tags = {
+     Name = "Mi Instancia EFS - ${count.index + 1}"
+   }
 
-# }
+ }
+
+resource "aws_efs_file_system" "mi_efs" {
+  creation_token = "mi-efs-terraform-rp"
+  encrypted      = true
+
+  tags = {
+    Name = "mi-efs-terraform-rp"
+  }
+}
+
+resource "aws_efs_mount_target" "mi_efs_mounts" {
+  count           = length(var.subnets_efs)
+  file_system_id  = aws_efs_file_system.mi_efs.id
+  subnet_id       = var.subnets_efs[count.index]
+  security_groups = [aws_security_group.mi-sg-efs-14.id]
+}
+

@@ -30,3 +30,14 @@ variable "cantidad_instancias" {
     default = 2
 }
 
+variable "subnets_efs" {
+  description = "Subredes manuales de la VPC para los Mount Targets del EFS"
+  type        = list(string)
+  default = [
+    "subnet-0687e855becf5a3c1", # us-east-1a
+    "subnet-0b0116883c331cd51", # us-east-1b
+    "subnet-09d6cd8e0863c8ac6", # us-east-1c
+    "subnet-0c23f45217d931969", # us-east-1d
+    "subnet-0932c2e6af6e84651"  # us-east-1f
+  ]
+}
