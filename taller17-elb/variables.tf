@@ -8,11 +8,11 @@ variable "region" {
 variable "ami_id" {
     description = "Id de la AMI"
     type = string
-    default = "ami-00f43ee0e98d52529"
+    default = "ami-03131b864b200af53"
   
 }
 
-variable "tipo_instancioa" {
+variable "tipo_instancia" {
     description = "Tipo de la instancia"
     type = string
     default = "t2.micro"
@@ -30,3 +30,14 @@ variable "cantidad_instancias" {
     default = 3
 }
 
+variable "subnets_vpc" {
+  description = "Subredes manuales de la VPC para los Mount Targets del EFS"
+  type        = list(string)
+  default = [
+    "subnet-0687e855becf5a3c1", 
+    "subnet-0b0116883c331cd51", 
+    "subnet-09d6cd8e0863c8ac6", 
+    "subnet-0c23f45217d931969", 
+    "subnet-0932c2e6af6e84651"  
+  ]
+}
