@@ -1,0 +1,5 @@
+.terraform/
+# Terraform state & backups
+*.tfstate
+*.tfstate.*
+.terraform/
